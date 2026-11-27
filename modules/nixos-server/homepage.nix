@@ -21,15 +21,21 @@ let
       </li>
     '';
 
-  mkSection = { name, description, services }: /* html */ ''
-    <section>
-      <h2>${lib.escapeXML name}</h2>
-      <p>${lib.escapeXML description}</p>
-      <ul>
-        ${lib.concatMapStrings mkTile services}
-      </ul>
-    </section>
-  '';
+  mkSection =
+    {
+      name,
+      description,
+      services,
+    }:
+    /* html */ ''
+      <section>
+        <h2>${lib.escapeXML name}</h2>
+        <p>${lib.escapeXML description}</p>
+        <ul>
+          ${lib.concatMapStrings mkTile services}
+        </ul>
+      </section>
+    '';
 
   indexHTML = pkgs.writeText "index.html" /* html */ ''
     <!doctype html>
@@ -60,14 +66,26 @@ let
       color-scheme: light dark;
     }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     body {
-      font: 1rem/1.6 monospace;
-      max-width: 80ch;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: calc(80ch + 2rem);
       margin: 0 auto;
       padding: 1rem;
-      overflow-wrap: anywhere;
+      font: 1rem/1.6 monospace;
+      overflow-wrap: break-word;
       background: light-dark(#ffffff, #151515);
       color: light-dark(#222222, #dddddd);
+    }
+
+    main {
+      flex-grow: 1;
     }
 
     a {
@@ -78,7 +96,7 @@ let
       margin: 0 0 1rem;
     }
 
-    ul > li {
+    ul {
       list-style-type: square;
     }
   '';
