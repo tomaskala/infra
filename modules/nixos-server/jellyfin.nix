@@ -36,6 +36,35 @@ in
       jellyfin = {
         enable = true;
         openFirewall = false;
+        forceEncodingConfig = true;
+
+        hardwareAcceleration = {
+          enable = true;
+          type = "qsv";
+          device = "/dev/dri/renderD128";
+        };
+
+        transcoding = {
+          threadCount = null;
+          enableSubtitleExtraction = true;
+          enableToneMapping = true;
+          enableHardwareEncoding = true;
+
+          hardwareEncodingCodecs.hevc = true;
+
+          hardwareDecodingCodecs = {
+            av1 = true;
+            vc1 = true;
+            vp8 = true;
+            vp9 = true;
+            h264 = true;
+            hevc = true;
+            mpeg2 = true;
+            hevc10bit = true;
+            hevcRExt10bit = true;
+            hevcRExt12bit = true;
+          };
+        };
       };
 
       caddy = {
