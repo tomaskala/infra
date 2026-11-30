@@ -183,20 +183,33 @@ in
             ];
           };
 
-          identity_providers.oidc.clients = lib.mapAttrsToList (
-            _: c:
-            {
-              client_name = c.clientName;
-              client_id = c.clientID;
-              client_secret = c.clientSecret;
-              redirect_uris = c.redirectURIs;
+          identity_providers.oidc = {
+            authorization_policies.trusted = {
+              default_policy = "deny";
 
-              authorization_policy = "one_factor";
-              require_pkce = true;
-              pkce_challenge_method = "S256";
-            }
-            // c.extraSettings
-          ) cfg.clients;
+              rules = [
+                {
+                  policy = "one_factor";
+                  subject = [ "group:trusted-users" ];
+                }
+              ];
+            };
+
+            clients = lib.mapAttrsToList (
+              _: c:
+              {
+                client_name = c.clientName;
+                client_id = c.clientID;
+                client_secret = c.clientSecret;
+                redirect_uris = c.redirectURIs;
+
+                authorization_policy = "trusted";
+                require_pkce = true;
+                pkce_challenge_method = "S256";
+              }
+              // c.extraSettings
+            ) cfg.clients;
+          };
         };
       };
 
