@@ -221,7 +221,6 @@ in
             options = {
               mountpoint = "legacy";
               atime = "off";
-              "com.sun:auto-snapshot" = "false";
             };
           };
 

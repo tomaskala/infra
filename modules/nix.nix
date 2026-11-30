@@ -3,7 +3,7 @@
 {
   nixpkgs.overlays = [
     (_: prev: {
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${prev.system};
+      unstable = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system};
       inherit (prev.lixPackageSets.latest)
         nixpkgs-review
         nix-eval-jobs

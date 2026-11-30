@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -26,12 +25,9 @@ in
 
     boot.kernelModules = [ "tun" ];
 
-    environment.systemPackages = [ pkgs.tailscale ];
-
     services.tailscale = {
       enable = true;
       authKeyFile = config.sops.secrets."tailscale/api-key".path;
-      permitCertUid = config.services.caddy.user;
       extraDaemonFlags = [ "--no-logs-no-support" ];
     };
 

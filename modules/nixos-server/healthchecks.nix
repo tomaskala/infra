@@ -60,7 +60,6 @@ in
       timers.keepalive = {
         description = "Keepalive timer";
         wantedBy = [ "timers.target" ];
-        partOf = [ "keepalive.service" ];
 
         timerConfig = {
           OnBootSec = "10m";
