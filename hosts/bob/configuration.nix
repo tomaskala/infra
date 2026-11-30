@@ -49,8 +49,8 @@ in
             "x-systemd.automount" # Automatically mount upon first access.
             "noauto" # Do not mount when the machine starts.
             "x-systemd.idle-timeout=3600" # Automatically disconnect after being idle.
-            "x-systemd.device-timeout=5s" # Wait for this long for the device to show up.
-            "x-systemd.mount-timeout=5s" # Wait for this long for the mount command to finish.
+            "x-systemd.device-timeout=30s" # Wait for this long for the device to show up.
+            "x-systemd.mount-timeout=30s" # Wait for this long for the mount command to finish.
             "ro" # Mount as a read-only filesystem.
           ];
 
