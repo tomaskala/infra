@@ -215,6 +215,12 @@ in
             };
           };
 
+          "cache" = {
+            type = "zfs_fs";
+            mountpoint = "/var/cache";
+            options.mountpoint = "legacy";
+          };
+
           "nix" = {
             type = "zfs_fs";
             mountpoint = "/nix";
