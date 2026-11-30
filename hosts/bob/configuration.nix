@@ -173,7 +173,14 @@ in
     };
 
     services = {
-      caddy.openFirewall = true;
+      caddy = {
+        openFirewall = true;
+        enableReload = false;
+
+        globalConfig = ''
+          admin off
+        '';
+      };
 
       chrony = {
         enable = true;
