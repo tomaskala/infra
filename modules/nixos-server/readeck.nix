@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, ... }:
 
 let
   cfg = config.infra.readeck;
@@ -42,7 +37,6 @@ in
     services = {
       readeck = {
         enable = true;
-        package = pkgs.unstable.readeck;
         environmentFile = config.sops.secrets."readeck/env".path;
 
         settings = {

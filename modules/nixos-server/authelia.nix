@@ -74,26 +74,11 @@ in
   config = lib.mkIf cfg.enable {
     sops.secrets = {
       # Source: <https://www.authelia.com/configuration/methods/secrets/#environment-variables>.
-      "authelia/jwt-secret" = {
-        mode = "0400";
-        owner = "authelia-main";
-      };
-      "authelia/session-secret" = {
-        mode = "0400";
-        owner = "authelia-main";
-      };
-      "authelia/storage-encryption-key" = {
-        mode = "0400";
-        owner = "authelia-main";
-      };
-      "authelia/oidc/hmac-secret" = {
-        mode = "0400";
-        owner = "authelia-main";
-      };
-      "authelia/oidc/issuer-private-key" = {
-        mode = "0400";
-        owner = "authelia-main";
-      };
+      "authelia/jwt-secret" = { };
+      "authelia/session-secret" = { };
+      "authelia/storage-encryption-key" = { };
+      "authelia/oidc/hmac-secret" = { };
+      "authelia/oidc/issuer-private-key" = { };
       "authelia/users" = {
         mode = "0400";
         owner = "authelia-main";

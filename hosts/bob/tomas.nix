@@ -9,7 +9,7 @@
     programs.bash.enable = true;
 
     home = {
-      stateVersion = "26.05";
+      stateVersion = "26.11";
       homeDirectory = "/home/tomas";
     };
   };
