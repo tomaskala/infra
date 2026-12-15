@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.infra.forgejo;
@@ -30,6 +35,7 @@ in
     services = {
       forgejo = {
         enable = true;
+        package = pkgs.forgejo;
         database.type = "postgres";
 
         settings = {
