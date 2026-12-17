@@ -75,6 +75,8 @@ in
 
           "ExtAuth.TrustedSources" = lib.mkIf config.infra.authelia.enable "@";
           "Subsonic.AppendAlbumVersion" = false;
+          "Transcoding.MaxConcurrent" = 4;
+          "Transcoding.MaxConcurrentPerUser" = 2;
         };
       };
 
