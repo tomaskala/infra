@@ -35,7 +35,6 @@ in
     services = {
       audiobookshelf = {
         enable = true;
-        openFirewall = false;
         host = "unix//run/audiobookshelf/audiobookshelf.sock";
       };
 

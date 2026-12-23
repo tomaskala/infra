@@ -53,7 +53,6 @@ in
     services = {
       navidrome = {
         enable = true;
-        openFirewall = false;
         environmentFile = config.sops.secrets."navidrome/env".path;
 
         settings = {

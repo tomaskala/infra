@@ -35,7 +35,6 @@ in
     services = {
       jellyfin = {
         enable = true;
-        openFirewall = false;
         forceEncodingConfig = true;
 
         hardwareAcceleration = {
