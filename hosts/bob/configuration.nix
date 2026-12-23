@@ -151,7 +151,22 @@ in
       inherit hostName;
       hostId = "527acb68";
 
-      firewall.enable = true;
+      firewall = {
+        enable = true;
+
+        interfaces.${config.services.tailscale.interfaceName} = {
+          allowedTCPPorts = [
+            config.services.caddy.httpPort
+            config.services.caddy.httpsPort
+          ]
+          ++ config.services.openssh.ports;
+
+          allowedUDPPorts = [
+            config.services.caddy.httpsPort
+          ];
+        };
+      };
+
       nftables.enable = true;
     };
 
@@ -175,7 +190,6 @@ in
 
     services = {
       caddy = {
-        openFirewall = true;
         enableReload = false;
 
         globalConfig = ''
@@ -200,7 +214,7 @@ in
 
       openssh = {
         enable = true;
-        openFirewall = true;
+        openFirewall = false;
 
         settings = {
           X11Forwarding = false;
